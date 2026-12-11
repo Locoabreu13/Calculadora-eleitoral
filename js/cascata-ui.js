@@ -101,6 +101,37 @@ function descreverDeltaCadeiras() {
   return { total: String(total), desc };
 }
 
+// Explica em linguagem simples por que o Tempo de TV nao variou.
+function motivoSemImpactoTV() {
+  const houveTroca = Object.values(deltaCadeiras()).some((v) => v);
+  return houveTroca
+    ? "Sem impacto no tempo de TV: as cadeiras que mudaram de partido não alteraram a divisão das bancadas usada no cálculo."
+    : "Sem impacto no tempo de TV: nenhuma cadeira mudou de partido nesta retotalização. Os 90% proporcionais do tempo são divididos pelo tamanho das bancadas na Câmara. Mudança só de votos, sem troca de cadeira, não altera essa divisão.";
+}
+
+// Explica, partido a partido, por que a situacao da clausula nao mudou.
+function motivosSemImpactoClausula(clausula) {
+  const limites = clausula.limites || {};
+  const entidades = Object.entries(clausula.porEntidade || {});
+  if (!entidades.length) {
+    return { resumo: "Nenhuma alteração na Cláusula de Desempenho: nenhuma cadeira mudou de partido e nenhum partido perdeu votos nesta retotalização.", linhas: [] };
+  }
+  const pct = (n) => n.toFixed(2).replace(".", ",") + "%";
+  const linhas = entidades.map(([entidade, e]) => {
+    const a = (e.criteriosCadeiras && e.criteriosCadeiras.antes) || {};
+    const d = (e.criteriosCadeiras && e.criteriosCadeiras.depois) || {};
+    const v = e.criterioVotos || {};
+    const votos = typeof v.pctNacional === "number"
+      ? ` · votos: ${pct(v.pctNacional)} no país (mín. ${String(limites.votosValidosPct).replace(".", ",")}%)` : "";
+    return {
+      entidade,
+      cumpre: e.cumpriuDepois === true,
+      texto: `${a.cadeiras} → ${d.cadeiras} deputados (mín. ${limites.deputadosMinimos}) em ${a.ufsComCadeira} → ${d.ufsComCadeira} estados (mín. ${limites.ufsMinimas})${votos}`
+    };
+  });
+  return { resumo: "Nenhuma alteração na Cláusula de Desempenho: os partidos que ganharam ou perderam cadeira continuaram do mesmo lado do patamar mínimo.", linhas };
+}
+
 function obterDeltaFundo(valor, totalAnual) {
   if (typeof valor === "number") return valor;
   if (valor && typeof valor === "object") {
@@ -275,7 +306,7 @@ function renderizarCascata(resultado) {
         }
       }
       if (!temMudanca) {
-        html += `<div class="cascata-empty">Sem impacto no tempo de TV para a retotalização atual.</div>`;
+        html += `<div class="cascata-empty">${escaparHtml(motivoSemImpactoTV())}</div>`;
       }
     } else {
       html += `<div class="cascata-unavailable">Cálculo indisponível. Motivo: ${escaparHtml(String(nos.tempoTV.status || "").replace(/_/g, " "))}</div>`;
@@ -347,7 +378,22 @@ function renderizarCascata(resultado) {
         });
         html += `</div>`;
       } else {
-        html += `<div class="cascata-table"><div class="cascata-empty">Nenhuma alteração na situação da Cláusula de Desempenho dos partidos nesta retotalização.</div></div>`;
+        const motivo = motivosSemImpactoClausula(nos.clausula);
+        html += `<div class="cascata-table"><div class="cascata-empty">${escaparHtml(motivo.resumo)}</div>`;
+        motivo.linhas.forEach((l) => {
+          html += `
+            <div class="cascata-row cascata-cols-2">
+              <div class="cascata-party-cell">
+                <span class="cascata-party-marker"></span>
+                <div>
+                  <div class="cascata-party-name">${escaparHtml(l.entidade)}</div>
+                  <div class="cascata-party-desc">${escaparHtml(l.texto)}</div>
+                </div>
+              </div>
+              <div class="cascata-value">${l.cumpre ? "Cumpre" : "Não cumpre"}</div>
+            </div>`;
+        });
+        html += `</div>`;
       }
     } else {
       html += `<div class="cascata-table"><div class="cascata-unavailable">Cálculo indisponível. Motivo: ${escaparHtml(String(nos.clausula.status || "").replace(/_/g, " "))}</div></div>`;
@@ -985,7 +1031,7 @@ function copiarTextoPeticao() {
         texto += sigla + ": " + (p.deltaFracao > 0 ? "+" : "") + (p.deltaFracao * 100).toFixed(4).replace('.', ',') + "%\n";
       }
     }
-    if (!temMudanca) texto += "Nenhum impacto no tempo de propaganda verificado.\n";
+    if (!temMudanca) texto += motivoSemImpactoTV() + "\n";
     texto += "\n";
   }
 
@@ -1005,7 +1051,9 @@ function copiarTextoPeticao() {
         texto += m.entidade + ": " + situacao + detalhe + "\n";
       });
     } else {
-      texto += "Nenhuma alteracao na situacao da Clausula de Desempenho.\n";
+      const motivo = motivosSemImpactoClausula(res.nos.clausula);
+      texto += motivo.resumo + "\n";
+      motivo.linhas.forEach((l) => { texto += l.entidade + ": " + l.texto + " (" + (l.cumpre ? "cumpre" : "não cumpre") + ")\n"; });
     }
     texto += "\n";
   }
