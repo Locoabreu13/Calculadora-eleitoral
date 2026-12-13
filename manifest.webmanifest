@@ -1,0 +1,15 @@
+{
+  "id": "./app.html",
+  "name": "RetotalizaJE",
+  "short_name": "RetotalizaJE",
+  "lang": "pt-BR",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#131F33",
+  "background_color": "#131F33",
+  "icons": [
+    { "src": "icons/retotalizaje-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/retotalizaje-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
