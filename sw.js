@@ -7,7 +7,7 @@
  * - sem internet, abrir o app mostra uma tela simples de "Sem conexão".
  * Em localhost nada é guardado, para não atrapalhar o desenvolvimento.
  */
-const VERSAO = 'v1'
+const VERSAO = 'v2'
 const CACHE_ESTATICO = `retotalizaje-estatico-${VERSAO}`
 const EM_DESENVOLVIMENTO = ['localhost', '127.0.0.1'].includes(self.location.hostname)
 
