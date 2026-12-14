@@ -8045,3 +8045,13 @@ body.resizing-x { cursor: col-resize; user-select: none; }
     min-width: 0;
   }
 }
+
+/* ── Distribuição interna das federações ───────────────────────────────────── */
+.btn-fed-expand { display: block; margin-top: 6px; padding: 5px 10px; border: 1px solid #D6DAE3; border-radius: 8px; background: #fff; color: #1D2A44; font: 600 11px "Plus Jakarta Sans", system-ui, sans-serif; cursor: pointer; }
+.fed-dist-titulo { font-weight: 700; margin-bottom: 8px; }
+.fed-dist-grid { display: flex; flex-wrap: wrap; gap: 12px 32px; }
+.fed-dist-lista { list-style: none; margin: 4px 0 0; padding: 0; }
+@media (max-width: 600px) {
+  .btn-fed-expand { min-height: 40px; font-size: 12px; }
+  .fed-dist-grid { flex-direction: column; }
+}

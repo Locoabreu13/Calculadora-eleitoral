@@ -694,8 +694,10 @@ function candidatosOrdenados(pResult, cenario) {
 function distribuicaoInterna(p) {
   if (!p.membros || p.membros.length === 0) return null;
   const mapa = Object.fromEntries(p.membros.map(m => [m, []]));
+  // O TSE escreve o mesmo partido de formas diferentes ("PC do B" e "PCDOB").
+  const semEspaco = s => String(s || '').replace(/\s/g, '').toUpperCase();
   for (const c of (p.eleitos || [])) {
-    const chave = c.partido;
+    const chave = p.membros.find(m => semEspaco(m) === semEspaco(c.partido)) || c.partido;
     if (mapa[chave]) mapa[chave].push(c);
     else {
       // partido do candidato não reconhecido como membro — colocar em "outros"
@@ -759,6 +761,9 @@ function renderizarTabelaResultado(resultado, original) {
       }, 'Excluído F2');
     }
 
+    // A sigla da federação traz os partidos que a compõem ("PT/PC do B/PV").
+    const membros = p.sigla.includes('/') ? p.sigla.split('/') : null;
+
     const tdSigla = el('td', {});
     tdSigla.appendChild(el('strong', {}, p.sigla));
     // Badge de federação + membros
@@ -800,7 +805,7 @@ function renderizarTabelaResultado(resultado, original) {
       const ul = el('ul', { class: 'cands-ordem-lista' });
       ordemCands.forEach((c, i) => {
         const pos = i + 1;
-        const partidoLabel = (p._isFederacao && c.partido && c.partido !== p.sigla)
+        const partidoLabel = (membros && c.partido && c.partido !== p.sigla)
           ? ` [${c.partido}]` : '';
         const tag = c.eleito
           ? el('span', { class: 'cand-tag cand-eleito-tag' }, '✓')
@@ -814,7 +819,7 @@ function renderizarTabelaResultado(resultado, original) {
       // fallback: sem lista de candidatos no cenário, apenas eleitos do engine
       const ul = el('ul', { class: 'cands-ordem-lista' });
       for (const c of p.eleitos) {
-        const partidoLabel = (p._isFederacao && c.partido && c.partido !== p.sigla)
+        const partidoLabel = (membros && c.partido && c.partido !== p.sigla)
           ? ` [${c.partido}]` : '';
         const li = el('li', { class: 'cand-row-eleito' });
         li.append(el('span', { class: 'cand-tag cand-eleito-tag' }, '✓'), ` ${c.nome}${partidoLabel} (${fmt(c.votos)})`);
@@ -838,11 +843,11 @@ function renderizarTabelaResultado(resultado, original) {
     tbody.appendChild(tr);
 
     // Sub-linha expansível de distribuição interna (MUDANÇA 5)
-    if (p._isFederacao && p.membros && p.membros.length > 0) {
+    if (membros && p.total > 0) {
       const subRow  = el('tr', { class: 'fed-sub-row', style: 'display:none' });
       const subCell = el('td', { colspan: String(ths.length), class: 'fed-distribuicao' });
 
-      const distMap = distribuicaoInterna(p);
+      const distMap = distribuicaoInterna({ ...p, membros });
       const tituloDiv = el('div', { class: 'fed-dist-titulo' }, '📋 Distribuição interna da federação:');
       subCell.appendChild(tituloDiv);
 
