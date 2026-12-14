@@ -4034,6 +4034,7 @@ button:focus:not(:focus-visible) { outline: none; }
 .dash-estudo-row:hover { border-color: var(--cor-borda); box-shadow: 0 4px 14px rgba(12,29,48,.06); }
 .dash-estudo-ico { background: var(--cor-confiante-claro); color: var(--cor-confiante); font-family: var(--fonte-corpo); border-radius: var(--raio-md); }
 .dash-estudo-nome { font-family: var(--fonte-corpo); font-size: var(--texto-sm); font-weight: var(--peso-medio); color: var(--cor-texto); }
+.dash-estudo-del { color: #B42318; border: 1px solid #F1C4BF; background: #FDF1F0; }
 
 /* ── Dashboard home — redesign: métricas, grid e painel de créditos ── */
 .dash-metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--grid-gap); margin-bottom: var(--espaco-24); }

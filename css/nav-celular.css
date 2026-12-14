@@ -97,3 +97,16 @@
   #app .cassacao-row .cass-btn-rem { align-self: stretch !important; width: 100%; height: 44px !important; gap: 8px; font-size: 14px; font-weight: 600; }
   #app .cassacao-row .cass-btn-rem::after { content: "Remover esta cassação"; }
 }
+
+/* ── Apresentação e lista de estudos no celular ────────────────────────────── */
+@media (max-width: 900px) {
+  /* A barra de baixo cobria as setas dos slides. */
+  body.modo-apresentacao #nav-celular { display: none !important; }
+}
+@media (max-width: 600px) {
+  .apres-table { font-size: 12px; }
+  .apres-table th, .apres-table td { padding: 9px 7px !important; }
+  .apres-table thead, .apres-table thead tr, .apres-table th { background: #1E2F4D !important; }
+  .apres-table tr > :first-child { position: sticky; left: 0; background: #1A2438 !important; z-index: 1; }
+  .dash-estudo-del { min-width: 44px; height: 44px; font-size: 16px; }
+}
