@@ -80,3 +80,20 @@
   #app #section-resultado .tabela-scroll tr > :first-child { position: sticky; left: 0; z-index: 2; background: #fff; max-width: 84px; }
   #app #section-resultado .tabela-scroll tr > :nth-child(11) > * { max-height: 150px; overflow-y: auto; min-width: 200px; }
 }
+
+/* ── Formulário de cassação no celular ─────────────────────────────────────── */
+@media (max-width: 600px) {
+  #app .app-body .sidebar-section:has(.cassacao-row),
+  #app .app-body .sidebar-section:has(.cassacao-row) > div:not(.cassacao-row) { padding-left: 8px !important; padding-right: 8px !important; }
+  #app .cassacao-row { padding: 12px !important; }
+
+  /* Um campo por linha, na largura toda. */
+  #app .cassacao-row .cass-field-row { flex-direction: column; align-items: stretch; gap: 12px; }
+  #app .cassacao-row .cass-field-group { flex: none !important; min-width: 0 !important; width: 100%; }
+  #app .cassacao-row .cass-field-label { font-size: 11px; }
+  #app .cassacao-row select, #app .cassacao-row input { font-size: 14px !important; height: 48px !important; text-overflow: ellipsis; }
+
+  /* Botão de excluir com nome. */
+  #app .cassacao-row .cass-btn-rem { align-self: stretch !important; width: 100%; height: 44px !important; gap: 8px; font-size: 14px; font-weight: 600; }
+  #app .cassacao-row .cass-btn-rem::after { content: "Remover esta cassação"; }
+}
