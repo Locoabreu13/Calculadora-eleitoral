@@ -2,6 +2,7 @@
   "id": "./app.html",
   "name": "RetotalizaJE",
   "short_name": "RetotalizaJE",
+  "description": "Retotalização eleitoral proporcional e impacto em FEFC, Fundo Partidário, tempo de TV e cláusula de desempenho.",
   "lang": "pt-BR",
   "start_url": "./app.html",
   "scope": "./",
@@ -9,7 +10,8 @@
   "theme_color": "#131F33",
   "background_color": "#131F33",
   "icons": [
-    { "src": "icons/retotalizaje-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/retotalizaje-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "icons/retotalizaje-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/retotalizaje-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/retotalizaje-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

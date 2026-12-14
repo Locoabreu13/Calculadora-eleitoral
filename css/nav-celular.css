@@ -1,0 +1,46 @@
+/*
+ * Barra de navegação do celular (Painel · Cálculo · Meus cálculos · Conta).
+ * No celular o menu lateral do sistema fica escondido ou cortado; esta barra o substitui.
+ * Só aparece em telas de até 900 px e quando o usuário já entrou no sistema.
+ */
+.nav-celular { display: none; }
+
+@media (max-width: 900px) {
+  .nav-celular:not([hidden]) {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 9000;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    background: #131F33;
+    border-top: 1px solid rgba(212, 166, 90, 0.22);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    box-shadow: 0 -10px 30px -12px rgba(0, 0, 0, 0.45);
+  }
+  .nav-celular button {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    min-height: 52px; border: 0; background: transparent; border-radius: 12px;
+    color: #A8AFBE; font: 600 11px "Plus Jakarta Sans", system-ui, sans-serif; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav-celular button svg {
+    width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .nav-celular button.ativo { color: #D4A65A; background: rgba(212, 166, 90, 0.10); }
+
+  /* Espaço no fim de cada tela para a barra não cobrir o conteúdo. */
+  body.com-nav-celular #tela-dashboard .dash-main,
+  body.com-nav-celular .app-body,
+  body.com-nav-celular .cascata-content {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom)) !important;
+  }
+
+  /* O menu lateral cortado do painel some; a barra de baixo faz o papel dele. */
+  #tela-dashboard .dash-sidebar { display: none !important; }
+  #tela-dashboard .dash-main { border-radius: 0 !important; }
+
+  /* Menu "Conta" sobe como uma folha a partir da barra. */
+  body.com-nav-celular #perfil-dropdown {
+    left: 12px !important; right: 12px !important; top: auto !important;
+    bottom: calc(76px + env(safe-area-inset-bottom)) !important;
+    width: auto !important; max-width: none !important;
+  }
+}

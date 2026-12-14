@@ -13,7 +13,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RetotalizaJE | Retotalização Eleitoral e Impacto Financeiro de Cassação</title>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/retotalizaje-180.png">
+<meta name="theme-color" content="#131F33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RetotalizaJE">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="format-detection" content="telephone=no">
+<script src="js/pwa.js" defer></script>
 <meta name="description" content="Retotalização proporcional e cálculo automático do impacto em FEFC, Fundo Partidário, tempo de TV e cláusula de desempenho. Dados oficiais TSE 2026. Para advogados eleitorais e dirigentes partidários.">
 <meta name="keywords" content="retotalização eleitoral, cassação eleitoral, impacto financeiro cassação, FEFC por cadeira, FEFC 2026, Fundo Partidário eleições, cláusula de desempenho 2026, tempo de propaganda eleitoral, quanto vale uma cadeira FEFC, consequências financeiras retotalização, recurso eleitoral impacto, art. 109 Código Eleitoral, ADI 7228, ADI 7263, ADI 7325, quociente eleitoral, D'Hondt, deputado federal, direito eleitoral">
 <meta name="author" content="Luiz Henrique Pimentel · Sociedade Individual de Advocacia">
@@ -45,22 +53,37 @@
     @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
     @keyframes glow{0%,100%{opacity:0.45}50%{opacity:0.85}}
     @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .lp-menu-btn { display: none; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 12px; color: #131F33; }
+    .lp-menu-btn .lp-menu-ico-fechar { display: none; }
+    .lp-header.menu-aberto .lp-menu-ico-abrir { display: none; }
+    .lp-header.menu-aberto .lp-menu-ico-fechar { display: inline; }
     @media (max-width: 900px) {
-      body > div > header > div {
-        padding: 12px 16px !important;
-        gap: 8px 16px !important;
-        flex-wrap: wrap;
+      /* Cabeçalho do celular: marca, "Acessar sistema" e um botão de menu. */
+      .lp-header-row { padding: 10px 16px !important; gap: 10px !important; position: relative; }
+      .lp-header-row > a:first-child { font-size: 21px !important; margin-right: auto; }
+      .lp-cta { padding: 10px 16px !important; }
+      .lp-menu-btn { display: inline-flex; order: 3; }
+      .lp-nav {
+        display: none !important;
+        position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; gap: 0 !important;
+        padding: 6px 16px 14px;
+        background: #F4EFE4;
+        border-bottom: 1px solid rgba(19,31,51,0.10);
+        box-shadow: 0 18px 30px -18px rgba(19,31,51,0.35);
       }
-      body > div > header nav {
-        order: 1;
-        flex-basis: 100%;
-        flex-wrap: wrap;
-        gap: 8px 16px !important;
+      .lp-header.menu-aberto .lp-nav { display: flex !important; }
+      .lp-nav a {
+        font-size: 16px !important; color: #131F33 !important;
+        padding: 14px 4px; border-bottom: 1px solid rgba(19,31,51,0.08);
       }
+      .lp-nav a:last-child { border-bottom: 0; }
+      .lp-hero-sombra { display: none; }
+      .lp-hero-texto { color: #C9CEDA !important; font-size: 15.5px !important; }
       body > div > section,
       body > div > footer { padding: 40px 16px !important; }
       body > div > section:first-of-type { padding-top: 20px !important; }
-      section[id], footer[id] { scroll-margin-top: 150px; }
+      section[id], footer[id] { scroll-margin-top: 72px; }
 
       /* As grades da página têm colunas definidas nos estilos de cada seção. */
       [style*="grid-template-columns:"] {
@@ -99,22 +122,25 @@
   </style>
 </head>
 <body>
-<div style="background:#F4EFE4;color:#131F33;overflow:hidden">
+<div style="background:#F4EFE4;color:#131F33;overflow-x:clip">
 
   <!-- NAV -->
-  <header style="position:sticky;top:0;z-index:50;background:rgba(244,239,228,0.82);backdrop-filter:blur(16px);border-bottom:1px solid rgba(19,31,51,0.06)">
-    <div style="max-width:1240px;margin:0 auto;padding:18px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+  <header class="lp-header" style="position:sticky;top:0;z-index:50;background:rgba(244,239,228,0.82);backdrop-filter:blur(16px);border-bottom:1px solid rgba(19,31,51,0.06)">
+    <div class="lp-header-row" style="max-width:1240px;margin:0 auto;padding:18px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px">
       <a href="/" class="serif" style="font-size:23px;font-weight:600;color:#131F33;letter-spacing:-0.012em">
         Retotaliza<span style="color:#B8853A;font-style:normal;font-weight:600;letter-spacing:-0.01em">JE</span>
       </a>
-      <nav style="display:flex;gap:38px">
+      <nav id="lp-menu" class="lp-nav" style="display:flex;gap:38px">
         <a href="#problema" style="font-size:13.5px;color:#4B5363;font-weight:500">Como funciona</a>
         <a href="#consequencias" style="font-size:13.5px;color:#4B5363;font-weight:500">Consequências</a>
         <a href="#casos" style="font-size:13.5px;color:#4B5363;font-weight:500">Casos validados</a>
         <a href="#fundamento" style="font-size:13.5px;color:#4B5363;font-weight:500">Fundamento jurídico</a>
         <a href="https://wa.me/5561992774443" target="_blank" rel="noopener" style="font-size:13.5px;color:#4B5363;font-weight:500">Fale conosco</a>
       </nav>
-      <a href="app.html" style="display:inline-flex;align-items:center;gap:10px;background:#131F33;color:#FFFFFF;font-size:13px;font-weight:600;padding:11px 20px;border-radius:99px;letter-spacing:0.005em;box-shadow:0 1px 0 rgba(255,255,255,0.10) inset,0 8px 22px -10px rgba(19,31,51,0.45)">
+      <button type="button" class="lp-menu-btn" aria-controls="lp-menu" aria-expanded="false" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="lp-menu-ico-abrir" d="M4 7h16M4 12h16M4 17h16"/><path class="lp-menu-ico-fechar" d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <a href="app.html" class="lp-cta" style="display:inline-flex;align-items:center;gap:10px;background:#131F33;color:#FFFFFF;font-size:13px;font-weight:600;padding:11px 20px;border-radius:99px;letter-spacing:0.005em;box-shadow:0 1px 0 rgba(255,255,255,0.10) inset,0 8px 22px -10px rgba(19,31,51,0.45)">
         Acessar sistema
         <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
       </a>
@@ -127,7 +153,7 @@
 
     <div style="max-width:1240px;margin:0 auto;position:relative">
 
-      <div style="position:absolute;inset:24px -16px -16px 16px;background:#1A2738;border-radius:24px;opacity:0.45;filter:blur(2px)"></div>
+      <div class="lp-hero-sombra" style="position:absolute;inset:24px -16px -16px 16px;background:#1A2738;border-radius:24px;opacity:0.45;filter:blur(2px)"></div>
 
       <div style="position:relative;background:linear-gradient(160deg,#131F33 0%,#1A2738 100%);border-radius:24px;overflow:hidden;color:#F4EFE4;box-shadow:0 1px 0 rgba(255,255,255,0.06) inset,0 50px 100px -40px rgba(19,31,51,0.55)">
 
@@ -148,7 +174,7 @@
           </div>
 
           <div style="padding:72px 64px 72px 56px;display:flex;flex-direction:column;justify-content:center;gap:36px;animation:rise 700ms cubic-bezier(.2,.7,.2,1) 150ms both">
-            <p style="margin:0;font-size:16px;line-height:1.75;color:#A8AFBE;font-weight:400">
+            <p class="lp-hero-texto" style="margin:0;font-size:16px;line-height:1.75;color:#A8AFBE;font-weight:400">
               Instrumento de cálculo da redistribuição de cadeiras em eleições proporcionais conforme o novo entendimento do Supremo sobre sobras eleitorais. Opera com dados oficiais do TSE e refaz a totalização a cada cassação ou anulação de votos. Calcula o impacto financeiro de cada cadeira transferida e responde, antes do recurso, se o número de votos contestados é suficiente para mudar o resultado.
             </p>
 
@@ -1016,14 +1042,6 @@
           <a href="#casos" style="color:#A8AFBE">Casos validados</a>
           <a href="#fundamento" style="color:#A8AFBE">Fundamento jurídico</a>
           <a href="#planos" style="color:#A8AFBE">Planos e preços</a>
-          <details>
-            <summary style="cursor:pointer;color:#D4A65A">Instalar RetotalizaJE</summary>
-            <ul>
-              <li>iPhone: no Safari, toque em Compartilhar → Adicionar à Tela de Início e ative Abrir como App da Web se aparecer.</li>
-              <li>Android: no Chrome, abra o menu ⋮ → Adicionar à tela inicial → Instalar.</li>
-              <li>Computador: no Chrome ou Edge, procure a opção de instalar na barra de endereço ou no menu. No Safari do Mac, escolha Arquivo → Adicionar ao Dock.</li>
-            </ul>
-          </details>
         </div>
       </div>
 
@@ -1047,10 +1065,41 @@
 
     <div style="max-width:1240px;margin:64px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
       <div class="mono" style="font-size:11px;letter-spacing:0.14em;color:#7E8DAB">© 2026 RetotalizaJE · Todos os direitos reservados</div>
+      <button type="button" id="instalar-app" style="display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(212,166,90,0.55);background:transparent;color:#D4A65A;border-radius:999px;padding:10px 18px;font:500 14px Inter,system-ui,sans-serif;cursor:pointer">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Instalar o app
+      </button>
       <div class="mono" style="font-size:11px;letter-spacing:0.14em;color:#7E8DAB"><a href="https://wa.me/5561992774443" target="_blank" rel="noopener" style="color:inherit">WhatsApp (61) 99277-4443</a></div>
     </div>
   </footer>
 
 </div>
+
+<div id="instalar-ajuda" hidden role="dialog" aria-modal="true" aria-labelledby="instalar-ajuda-titulo" style="position:fixed;inset:0;z-index:1000;background:rgba(10,16,28,0.6);display:flex;align-items:flex-end;justify-content:center;padding:16px">
+  <div style="width:100%;max-width:420px;background:#131F33;color:#F2EEE5;border:1px solid rgba(212,166,90,0.35);border-radius:20px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,0.4)">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+      <img src="icons/retotalizaje-192.png" width="48" height="48" alt="" style="border-radius:12px">
+      <div id="instalar-ajuda-titulo" style="font:600 18px 'Playfair Display',Georgia,serif">Instalar o RetotalizaJE</div>
+    </div>
+    <p data-instrucao style="margin:0 0 20px;font:400 15px/1.55 Inter,system-ui,sans-serif;color:#C9CEDA"></p>
+    <button type="button" id="instalar-ajuda-fechar" style="width:100%;border:0;border-radius:999px;padding:12px;background:#D4A65A;color:#131F33;font:600 15px Inter,system-ui,sans-serif;cursor:pointer">Entendi</button>
+  </div>
+</div>
+<style>#instalar-ajuda[hidden]{display:none !important}</style>
+<script>
+  // Menu do celular: abre e fecha pelo botão; fecha ao escolher uma seção.
+  (function () {
+    var cab = document.querySelector('.lp-header');
+    var botao = cab && cab.querySelector('.lp-menu-btn');
+    if (!botao) return;
+    function definir(aberto) {
+      cab.classList.toggle('menu-aberto', aberto);
+      botao.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+      botao.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+    }
+    botao.addEventListener('click', function () { definir(!cab.classList.contains('menu-aberto')); });
+    cab.querySelectorAll('.lp-nav a').forEach(function (a) { a.addEventListener('click', function () { definir(false); }); });
+  })();
+</script>
 </body>
 </html>
