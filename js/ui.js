@@ -819,6 +819,18 @@ function renderizarTabelaResultado(resultado, original) {
       eletosCell.appendChild(ul);
     }
     tr.appendChild(eletosCell);
+
+    // Nome de cada coluna, usado pelos cartões do celular.
+    [...tr.children].forEach((td, i) => { td.dataset.col = ths[i]; });
+    if (p.total === 0 && !variacao[p.sigla]) tr.classList.add('sem-vaga');
+    if (eletosCell.firstChild) {
+      const btn = el('button', { type: 'button', class: 'cands-abrir' }, 'Ver candidatos');
+      btn.addEventListener('click', () => {
+        const aberto = tr.classList.toggle('aberto');
+        btn.textContent = aberto ? 'Ocultar candidatos' : 'Ver candidatos';
+      });
+      eletosCell.prepend(btn);
+    }
     tbody.appendChild(tr);
 
     // Sub-linha expansível de distribuição interna (MUDANÇA 5)
