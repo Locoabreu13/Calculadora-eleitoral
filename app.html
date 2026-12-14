@@ -996,7 +996,8 @@
 <script src="js/engine.js?v=8"></script>
 <script src="js/presets.js?v=5"></script>
 <script src="js/export.js?v=9"></script>
-<script src="js/ui.js?v=21"></script>
+<script src="js/federacoes.js?v=1"></script>
+<script src="js/ui.js?v=22"></script>
 <script src="js/import.js?v=2"></script>
   <!-- Filtrador 2024 -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"
@@ -1259,7 +1260,8 @@
         if (sigla) partidos.push({
           sigla: sigla, nome: nome,
           votosNominais: nominais, votosLegenda: legenda,
-          candidatos: candidatos
+          candidatos: candidatos,
+          federacao: (card.querySelector('.partido-federacao') || {}).value || ''
         });
       });
 
@@ -1278,7 +1280,8 @@
       var cenario   = { rotulo: rotulo, vagas: vagas, partidos: partidos, cassacoes: cassacoes };
       var resultado = null;
       if (window.ElectoralEngine && partidos.length > 0 && vagas > 0) {
-        try { resultado = window.ElectoralEngine.calcular(cenario); }
+        var fed = window.Federacoes.agrupar(partidos, cassacoes);
+        try { resultado = window.ElectoralEngine.calcular({ rotulo: rotulo, vagas: vagas, partidos: fed.partidos, cassacoes: fed.cassacoes }); }
         catch (e) { console.warn('Salvar Estudo: erro ao calcular', e); }
       }
 

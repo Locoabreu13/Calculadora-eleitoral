@@ -1126,7 +1126,7 @@ function lerCassacoesDoFormulario() {
       cassacoes.push({ partido, candidato: candidato || undefined, votosAnular, modalidade });
     }
   }
-  return cassacoes;
+  return window.Federacoes.cassacoesDoFormulario(cassacoes);
 }
 
 // Gera a peca de peticao para protocolo a partir da DECISAO REAL carregada na tela.

@@ -402,7 +402,11 @@ function lerFormulario() {
   }
 
   const aplicarPiso20F3 = !!($('togglePiso20F3')?.checked);
-  const cenario = { rotulo, vagas, partidos, cassacoes, aplicarPiso20F3 };
+  // Partidos da mesma federação concorrem como um só.
+  const fed = Federacoes.agrupar(partidos, cassacoes);
+  for (const s of fed.federacoes) erros.push(`AVISO: Votos somados na federação ${s}.`);
+  for (const s of fed.sozinhos) erros.push(`AVISO: A federação foi informada só em ${s}; nada foi somado.`);
+  const cenario = { rotulo, vagas, partidos: fed.partidos, cassacoes: fed.cassacoes, aplicarPiso20F3 };
   if (Estado.presetComparar) cenario._comparar_com = Estado.presetComparar;
   return { erros, cenario };
 }
