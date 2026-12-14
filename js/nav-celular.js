@@ -61,4 +61,17 @@
     observador.observe(el, { attributes: true, attributeFilter: ['class'] });
   });
   atualizar();
+
+  // No celular, cada partido novo entra com a lista de candidatos fechada
+  // (o botão "Candidatos" continua abrindo). Sem isso a tela passa de 30 alturas.
+  var app = document.getElementById('app');
+  if (app) new MutationObserver(function (mudancas) {
+    if (!window.matchMedia('(max-width: 600px)').matches) return;
+    mudancas.forEach(function (m) {
+      m.addedNodes.forEach(function (no) {
+        var lista = no.querySelector && no.querySelector('.candidatos-wrapper');
+        if (lista) lista.style.display = 'none';
+      });
+    });
+  }).observe(app, { childList: true, subtree: true });
 })();

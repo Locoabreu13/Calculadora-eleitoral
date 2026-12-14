@@ -33,6 +33,10 @@
     padding-bottom: calc(76px + env(safe-area-inset-bottom)) !important;
   }
 
+  /* O Painel centralizava o conteúdo na altura da tela; quando ele é maior
+     que a tela, o topo (o "Bem-vindo") ficava cortado e não dava para rolar até ele. */
+  #tela-dashboard .dash-sec-hero { justify-content: flex-start !important; }
+
   /* O menu lateral cortado do painel some; a barra de baixo faz o papel dele. */
   #tela-dashboard .dash-sidebar { display: none !important; }
   #tela-dashboard .dash-main { border-radius: 0 !important; }
@@ -43,4 +47,36 @@
     bottom: calc(76px + env(safe-area-inset-bottom)) !important;
     width: auto !important; max-width: none !important;
   }
+}
+
+/* ── Tela de cálculo e resultados no celular ───────────────────────────────── */
+@media (max-width: 900px) {
+  /* Nada escondido atrás da barra e nada cortado dos lados. */
+  #app { grid-template-columns: minmax(0, 1fr) !important; }
+  #app .app-body { display: block !important; overflow-y: auto !important; overflow-x: hidden !important; }
+  #app .app-body .sidebar, #app .app-body .main-content { height: auto !important; overflow: visible !important; }
+  #app .app-body .main-content { width: 100% !important; min-width: 0 !important; }
+  #app .app-body .main-content > * { min-width: 0; max-width: 100%; }
+}
+
+@media (max-width: 600px) {
+  /* E-mail e versão saem do topo, onde cobriam o logotipo. */
+  #app .topbar-version, #app .usuario-email, .cascata-page .usuario-email { display: none !important; }
+
+  /* Três passos lado a lado. */
+  #app .app-body:not(.tem-resultados) .sidebar-flow { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; }
+  #app .sidebar-flow .sf-step { padding: 10px 6px !important; min-width: 0; min-height: 0; }
+  #app .sidebar-flow .sf-desc, #app .sidebar-flow .sf-connector, #app .candidato-partido { display: none !important; }
+
+  /* Números do resultado em duas colunas. */
+  #app #painel-parametros { display: grid !important; grid-template-columns: 1fr 1fr !important; }
+  #app #painel-parametros .param-item { min-width: 0; min-height: 0; padding: 14px 12px !important; }
+
+  /* Tabela compacta: partido fixo à esquerda, sem a coluna "Nome". */
+  #app #section-resultado .tabela-scroll { overflow: auto !important; max-height: none; }
+  #app #section-resultado .tabela-scroll table { min-width: 0 !important; width: max-content; font-size: 12px; }
+  #app #section-resultado .tabela-scroll :is(th, td) { padding: 8px 7px !important; vertical-align: top; }
+  #app #section-resultado .tabela-scroll tr > :nth-child(2) { display: none; }
+  #app #section-resultado .tabela-scroll tr > :first-child { position: sticky; left: 0; z-index: 2; background: #fff; max-width: 84px; }
+  #app #section-resultado .tabela-scroll tr > :nth-child(11) > * { max-height: 150px; overflow-y: auto; min-width: 200px; }
 }
