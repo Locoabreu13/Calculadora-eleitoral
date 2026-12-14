@@ -130,3 +130,11 @@
   .apres-table tr > :first-child { position: sticky; left: 0; background: #1A2438 !important; z-index: 1; }
   .dash-estudo-del { min-width: 44px; height: 44px; font-size: 16px; }
 }
+
+/* ── Painel no celular ─────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  /* Esconde os atalhos "Em breve". */
+  #tela-dashboard .dash-shortcut:disabled { display: none !important; }
+  /* Com o Painel aberto, a tela de cálculo não aparece embaixo dele. */
+  #tela-dashboard:not([style*="display: none"]) ~ #app { display: none !important; }
+}
